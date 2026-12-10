@@ -10,43 +10,22 @@ import NetMeteringTeaser from '@/components/NetMeteringTeaser';
 import Faq from '@/components/Faq';
 import LocationMap from '@/components/LocationMap';
 import ContactSection from '@/components/ContactSection';
-import Reveal from '@/components/Reveal';
 
 export default function Home() {
   return (
     <>
       <Hero />
       <TrustStrip />
-      <Reveal>
-        <About />
-      </Reveal>
-      <Reveal>
-        <Services />
-      </Reveal>
-      <Reveal>
-        <WhyChooseUs />
-      </Reveal>
-      <Reveal>
-        <BrandsAndDiscoms />
-      </Reveal>
-      <Reveal>
-        <Gallery />
-      </Reveal>
-      <Reveal>
-        <Process />
-      </Reveal>
-      <Reveal>
-        <NetMeteringTeaser />
-      </Reveal>
-      <Reveal>
-        <Faq limit={6} showViewAllLink />
-      </Reveal>
-      <Reveal>
-        <LocationMap />
-      </Reveal>
-      <Reveal>
-        <ContactSection />
-      </Reveal>
+      <About />
+      <Services />
+      <WhyChooseUs />
+      <BrandsAndDiscoms />
+      <Gallery />
+      <Process />
+      <NetMeteringTeaser />
+      <Faq limit={6} showViewAllLink />
+      <LocationMap />
+      <ContactSection />
     </>
   );
 }
