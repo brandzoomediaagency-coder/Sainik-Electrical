@@ -114,7 +114,7 @@ export default function ContactSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-brand-blue-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div className="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
               <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
                 <div className="absolute top-0 right-0 h-36 w-36 rounded-full bg-brand-gold/20 blur-2xl" />
               </div>

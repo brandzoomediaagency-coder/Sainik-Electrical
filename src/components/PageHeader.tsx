@@ -18,7 +18,7 @@ export default function PageHeader({
   crumbs?: Crumb[];
 }) {
   return (
-    <section className="bg-brand-blue-900 text-white py-14 sm:py-20">
+    <section className="bg-slate-900 text-white py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {crumbs && crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-slate-300 flex-wrap">

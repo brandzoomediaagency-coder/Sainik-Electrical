@@ -144,7 +144,7 @@ export default function NetMeteringCalculator() {
         )
       )}
 
-      <div className="rounded-2xl bg-brand-blue-900/40 border border-brand-blue-800/60 p-4 flex items-start gap-3 mb-6">
+      <div className="rounded-2xl bg-slate-800/60 border border-slate-700 p-4 flex items-start gap-3 mb-6">
         <Info className="h-4 w-4 text-brand-gold shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs text-slate-300 leading-relaxed">
           This is an educational estimate only. Actual billing depends on your DISCOM&rsquo;s applicable rules, tariff

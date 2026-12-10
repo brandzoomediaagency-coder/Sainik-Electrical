@@ -16,7 +16,7 @@ const manrope = Manrope({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#18498C',
+  themeColor: '#0F172A',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,

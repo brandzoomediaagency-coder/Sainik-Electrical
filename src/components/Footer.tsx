@@ -8,7 +8,7 @@ export default function Footer() {
   const branchOffices = businessConfig.branches.filter((b) => b.kind === 'branch');
 
   return (
-    <footer className="bg-brand-blue-950 text-slate-400 text-sm border-t border-white/10">
+    <footer className="bg-slate-950 text-slate-400 text-sm border-t border-slate-800">
       <div className="mx-auto max-w-7xl px-4 pt-16 pb-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           <div className="lg:col-span-4 space-y-4">
