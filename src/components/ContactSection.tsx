@@ -1,16 +1,26 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Phone, MessageCircle, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { businessConfig, getWhatsAppUrl, getPhoneCallUrl } from '@/config/business';
+
+const SERVICE_AREAS = [
+  'Kolkata / Maheshtala, West Bengal',
+  'Mau, Uttar Pradesh',
+  'Siwan, Bihar',
+  'Other / Nearby Area',
+];
 
 interface FormData {
   name: string;
   mobile: string;
+  serviceArea: string;
   city: string;
   pincode: string;
   propertyType: string;
   requirement: string;
+  capacityKw: string;
   discom: string;
   monthlyBill: string;
   message: string;
@@ -28,10 +38,12 @@ interface FormErrors {
 const initialForm: FormData = {
   name: '',
   mobile: '',
+  serviceArea: SERVICE_AREAS[0],
   city: '',
   pincode: '',
   propertyType: 'Residential',
   requirement: 'On-Grid Solar System',
+  capacityKw: '',
   discom: businessConfig.discoms[0].name,
   monthlyBill: '',
   message: '',
@@ -39,6 +51,7 @@ const initialForm: FormData = {
 };
 
 export default function ContactSection() {
+  const router = useRouter();
   const [formData, setFormData] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -82,10 +95,12 @@ export default function ContactSection() {
       `I am interested in your solar solutions.\n\n` +
       `Name: ${formData.name.trim()}\n` +
       `Mobile: ${formData.mobile.trim()}\n` +
-      `Location: ${formData.city.trim()}\n` +
+      `Service Area: ${formData.serviceArea}\n` +
+      `City / Locality: ${formData.city.trim()}\n` +
       `PIN Code: ${formData.pincode.trim() || 'Not provided'}\n` +
       `Property Type: ${formData.propertyType}\n` +
       `Solar Requirement: ${formData.requirement}\n` +
+      `Estimated Solar Capacity Needed: ${formData.capacityKw.trim() ? `${formData.capacityKw.trim()} kW` : 'Not sure yet'}\n` +
       `DISCOM: ${formData.discom}\n` +
       `Monthly Electricity Bill: ${formData.monthlyBill.trim() || 'Not provided'}\n` +
       `Message: ${formData.message.trim() || 'Please contact me with more details.'}\n\n` +
@@ -94,6 +109,7 @@ export default function ContactSection() {
     const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.number}?text=${encodeURIComponent(message)}`;
     setSubmitted(true);
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    router.push(`/thank-you?name=${encodeURIComponent(formData.name.trim().split(' ')[0])}`);
   };
 
   return (
@@ -248,10 +264,30 @@ export default function ContactSection() {
                   </div>
                 </div>
 
+                <div>
+                  <label htmlFor="serviceArea" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Service Area
+                  </label>
+                  <select
+                    id="serviceArea"
+                    name="serviceArea"
+                    value={formData.serviceArea}
+                    onChange={handleChange}
+                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                  >
+                    {SERVICE_AREAS.map((area) => (
+                      <option key={area}>{area}</option>
+                    ))}
+                  </select>
+                  <p className="mt-1.5 text-[11px] text-slate-500">
+                    We currently serve around our Kolkata, Mau and Siwan offices — select the nearest one or &ldquo;Other&rdquo; and tell us your location below.
+                  </p>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="city" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                      City <span className="text-red-600">*</span>
+                      City / Locality <span className="text-red-600">*</span>
                     </label>
                     <input
                       type="text"
@@ -339,6 +375,25 @@ export default function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
+                    <label htmlFor="capacityKw" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Estimated Solar Capacity Needed (kW)
+                    </label>
+                    <input
+                      type="number"
+                      id="capacityKw"
+                      name="capacityKw"
+                      min="0"
+                      step="0.5"
+                      inputMode="decimal"
+                      placeholder="e.g. 3"
+                      value={formData.capacityKw}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                    />
+                    <p className="mt-1.5 text-[11px] text-slate-500">Not sure? Leave blank — we&rsquo;ll help you size it.</p>
+                  </div>
+
+                  <div>
                     <label htmlFor="discom" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       Electricity Distribution Company (DISCOM)
                     </label>
@@ -355,21 +410,21 @@ export default function ContactSection() {
                       <option>Other / Not Sure</option>
                     </select>
                   </div>
+                </div>
 
-                  <div>
-                    <label htmlFor="monthlyBill" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                      Average Monthly Electricity Bill (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      id="monthlyBill"
-                      name="monthlyBill"
-                      placeholder="e.g. ₹3,000"
-                      value={formData.monthlyBill}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
-                    />
-                  </div>
+                <div>
+                  <label htmlFor="monthlyBill" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Average Monthly Electricity Bill (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    id="monthlyBill"
+                    name="monthlyBill"
+                    placeholder="e.g. ₹3,000"
+                    value={formData.monthlyBill}
+                    onChange={handleChange}
+                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                  />
                 </div>
 
                 <div>

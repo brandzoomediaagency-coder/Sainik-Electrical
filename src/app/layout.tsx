@@ -79,10 +79,6 @@ export const metadata: Metadata = {
       'Solar rooftop installation, on-grid/off-grid/hybrid solar systems, and electrical solutions, with offices in Kolkata, Mau and Siwan.',
     images: ['/images/brand/logo.png'],
   },
-  icons: {
-    icon: '/images/brand/logo.png',
-    apple: '/images/brand/logo.png',
-  },
   robots: {
     index: true,
     follow: true,

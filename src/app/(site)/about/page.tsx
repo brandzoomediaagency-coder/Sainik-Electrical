@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import About from '@/components/About';
 import WhyChooseUs from '@/components/WhyChooseUs';
-import BrandsAndDiscoms from '@/components/BrandsAndDiscoms';
-import LocationMap from '@/components/LocationMap';
 import ContactSection from '@/components/ContactSection';
 import { businessConfig } from '@/config/business';
 
@@ -25,8 +23,6 @@ export default function AboutPage() {
       />
       <About />
       <WhyChooseUs />
-      <BrandsAndDiscoms />
-      <LocationMap />
       <ContactSection />
     </>
   );
