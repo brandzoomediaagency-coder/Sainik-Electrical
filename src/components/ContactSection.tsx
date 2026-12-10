@@ -1,374 +1,428 @@
 'use client';
 
 import { useState } from 'react';
-import { Phone, MessageCircle, MapPin, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { businessConfig, getWhatsAppUrl, getPhoneCallUrl } from '@/config/business';
 
 interface FormData {
   name: string;
-  phone: string;
-  service: string;
+  mobile: string;
+  city: string;
+  pincode: string;
+  propertyType: string;
+  requirement: string;
+  discom: string;
+  monthlyBill: string;
   message: string;
+  consent: boolean;
 }
 
 interface FormErrors {
   name?: string;
-  phone?: string;
-  service?: string;
-  message?: string;
+  mobile?: string;
+  city?: string;
+  pincode?: string;
+  consent?: string;
 }
 
-export default function ContactSection() {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    phone: '',
-    service: 'Inverter Batteries (Exide / Luminous)',
-    message: '',
-  });
+const initialForm: FormData = {
+  name: '',
+  mobile: '',
+  city: '',
+  pincode: '',
+  propertyType: 'Residential',
+  requirement: 'On-Grid Solar System',
+  discom: businessConfig.discoms[0].name,
+  monthlyBill: '',
+  message: '',
+  consent: false,
+};
 
+export default function ContactSection() {
+  const [formData, setFormData] = useState<FormData>(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const validateField = (name: string, value: string): string | undefined => {
-    switch (name) {
-      case 'name':
-        if (!value.trim()) return 'Please enter your full name.';
-        if (value.trim().length < 2) return 'Name must be at least 2 characters.';
-        return undefined;
-      case 'phone':
-        if (!value.trim()) return 'Please enter your 10-digit mobile number.';
-        const cleanPhone = value.replace(/\D/g, '');
-        if (cleanPhone.length < 10) return 'Please enter a valid 10-digit mobile number.';
-        return undefined;
-      case 'service':
-        if (!value.trim()) return 'Please select a service or product.';
-        return undefined;
-      default:
-        return undefined;
-    }
+  const validate = (data: FormData): FormErrors => {
+    const next: FormErrors = {};
+    if (!data.name.trim() || data.name.trim().length < 2) next.name = 'Please enter your full name.';
+    const cleanMobile = data.mobile.replace(/\D/g, '');
+    if (!/^[6-9]\d{9}$/.test(cleanMobile)) next.mobile = 'Please enter a valid 10-digit Indian mobile number.';
+    if (!data.city.trim()) next.city = 'Please enter your city.';
+    if (data.pincode && !/^\d{6}$/.test(data.pincode.trim())) next.pincode = 'PIN code must be 6 digits.';
+    if (!data.consent) next.consent = 'Please provide consent to be contacted.';
+    return next;
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    
-    // Clear error as user types (Non-intrusive Modern Web rule)
+    const { name, value, type } = e.target;
+    const checked = (e.target as HTMLInputElement).checked;
+    setFormData((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
   };
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setTouched((prev) => ({ ...prev, [name]: true }));
-    const error = validateField(name, value);
-    setErrors((prev) => ({ ...prev, [name]: error }));
+    setTouched((prev) => ({ ...prev, [e.target.name]: true }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Validate all fields
-    const newErrors: FormErrors = {
-      name: validateField('name', formData.name),
-      phone: validateField('phone', formData.phone),
-      service: validateField('service', formData.service),
-    };
-
-    const hasErrors = Object.values(newErrors).some(Boolean);
-    if (hasErrors) {
+    const newErrors = validate(formData);
+    if (Object.values(newErrors).some(Boolean)) {
       setErrors(newErrors);
-      setTouched({ name: true, phone: true, service: true });
+      setTouched({ name: true, mobile: true, city: true, pincode: true, consent: true });
       return;
     }
 
-    const encodedPayload = encodeURIComponent(
-      `*New Website Inquiry for Sainik Electrical & Electronics*\n\n` +
-      `*Name:* ${formData.name.trim()}\n` +
-      `*Phone:* ${formData.phone.trim()}\n` +
-      `*Service Required:* ${formData.service}\n` +
-      `*Message:* ${formData.message.trim() || 'Please contact me with price and availability.'}\n\n` +
-      `_Sent via sainikelectronics.com website contact form_`
-    );
+    const message =
+      `Hello ARK SOLAR AND ELECTRICALS,\n\n` +
+      `I am interested in your solar solutions.\n\n` +
+      `Name: ${formData.name.trim()}\n` +
+      `Mobile: ${formData.mobile.trim()}\n` +
+      `Location: ${formData.city.trim()}\n` +
+      `PIN Code: ${formData.pincode.trim() || 'Not provided'}\n` +
+      `Property Type: ${formData.propertyType}\n` +
+      `Solar Requirement: ${formData.requirement}\n` +
+      `DISCOM: ${formData.discom}\n` +
+      `Monthly Electricity Bill: ${formData.monthlyBill.trim() || 'Not provided'}\n` +
+      `Message: ${formData.message.trim() || 'Please contact me with more details.'}\n\n` +
+      `Please contact me with more details.`;
 
-    const whatsappDirectUrl = `https://wa.me/${businessConfig.whatsapp.number}?text=${encodedPayload}`;
-    
+    const whatsappUrl = `https://wa.me/${businessConfig.whatsapp.number}?text=${encodeURIComponent(message)}`;
     setSubmitted(true);
-    window.open(whatsappDirectUrl, '_blank', 'noopener,noreferrer');
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="py-20 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-red-700 bg-red-50 px-3 py-1 rounded-full border border-red-200 mb-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-blue bg-brand-blue-50 px-3 py-1 rounded-full border border-brand-blue-100 mb-3">
             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Fast Response</span>
+            <span>Get In Touch</span>
           </span>
-          <h2 id="contact-heading" className="text-3xl font-extrabold text-slate-900 sm:text-4xl tracking-tight">
-            Connect with Our Ghazipur Team
+          <h2 id="contact-heading" className="font-display text-3xl font-extrabold text-slate-900 sm:text-4xl tracking-tight">
+            Request a Free Solar Consultation
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600">
-            Need an urgent battery replacement, inverter quotation, or solar rooftop site survey? Call, WhatsApp, or send us your details below.
+            Share your details and our team will reach out over WhatsApp or phone.
           </p>
         </div>
 
-        {/* Contact Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Direct Details Column */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+            <div className="rounded-3xl bg-brand-blue-900 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
               <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-                <div className="absolute top-0 right-0 h-36 w-36 rounded-full bg-red-600/20 blur-2xl" />
+                <div className="absolute top-0 right-0 h-36 w-36 rounded-full bg-brand-gold/20 blur-2xl" />
               </div>
 
               <h3 className="text-xl font-bold mb-6">Contact Information</h3>
 
               <div className="space-y-6 text-sm">
-                
-                {/* Telephone */}
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-amber-400">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-gold">
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-400 block font-medium">Primary Telephone</span>
-                    <a
-                      href={getPhoneCallUrl()}
-                      className="font-bold text-white hover:text-amber-400 transition-colors text-base"
-                    >
+                    <span className="text-xs text-slate-300 block font-medium">Primary Phone / WhatsApp</span>
+                    <a href={getPhoneCallUrl()} className="font-bold text-white hover:text-brand-gold transition-colors text-base">
                       {businessConfig.phones.primaryDisplay}
                     </a>
-                    <span className="block text-xs text-slate-400 mt-0.5">
-                      Secondary: {businessConfig.phones.secondaryDisplay}
-                    </span>
                   </div>
                 </div>
 
-                {/* WhatsApp */}
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-brand-green-300">
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-400 block font-medium">WhatsApp Support</span>
+                    <span className="text-xs text-slate-300 block font-medium">WhatsApp</span>
                     <a
                       href={getWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-bold text-emerald-400 hover:underline text-base"
+                      className="font-bold text-brand-green-300 hover:underline text-base"
                     >
                       {businessConfig.whatsapp.displayNumber}
                     </a>
-                    <span className="block text-xs text-slate-400 mt-0.5">
-                      Available for instant product quotes &amp; photos
-                    </span>
                   </div>
                 </div>
 
-                {/* Store Address */}
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-red-400">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white">
                     <MapPin className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="text-xs text-slate-400 block font-medium">Storefront Address</span>
-                    <p className="font-medium text-slate-200 mt-0.5 leading-snug">
-                      {businessConfig.address.full}
-                    </p>
+                    <span className="text-xs text-slate-300 block font-medium">Registered Office</span>
+                    <p className="font-medium text-slate-100 mt-0.5 leading-snug">{businessConfig.branches[0].full}</p>
                   </div>
                 </div>
-
-                {/* Hours */}
-                <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-blue-400">
-                    <Clock className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-slate-400 block font-medium">Working Hours</span>
-                    <p className="text-slate-200 mt-0.5">{businessConfig.hours.weekdays}</p>
-                    <p className="text-xs text-slate-400 mt-0.5">{businessConfig.hours.sunday}</p>
-                  </div>
-                </div>
-
               </div>
 
-              {/* Instant WhatsApp Quick Button */}
-              <div className="mt-8 pt-6 border-t border-slate-800">
+              <div className="mt-8 pt-6 border-t border-white/10">
                 <a
-                  href={getWhatsAppUrl(businessConfig.whatsapp.emergencyMessage)}
+                  href={getWhatsAppUrl(businessConfig.whatsapp.defaultMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:bg-emerald-800 transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-whatsapp px-6 py-3.5 text-sm font-bold text-white shadow-lg hover:bg-brand-whatsapp-dark transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Urgent Battery Emergency WhatsApp</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Inquiry Form Column */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl bg-slate-50 p-6 sm:p-10 border border-slate-200 shadow-sm">
-              <h3 className="text-xl font-bold text-slate-900 mb-2">
-                Send a Direct Requirement Enquiry
-              </h3>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Enquiry Form</h3>
               <p className="text-xs sm:text-sm text-slate-600 mb-8">
-                Fill in your details and our Ghazipur technical team will get back to you with price and availability.
+                Submitting this form opens WhatsApp with your details pre-filled, ready to send to our team.
               </p>
 
               {submitted && (
-                <div className="mb-6 rounded-2xl bg-emerald-50 p-4 border border-emerald-200 text-emerald-900 flex items-start gap-3">
-                  <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="mb-6 rounded-2xl bg-brand-green-50 p-4 border border-brand-green-200 text-brand-green-900 flex items-start gap-3">
+                  <CheckCircle2 className="h-5 w-5 text-brand-green-700 shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="text-xs sm:text-sm">
-                    <p className="font-bold">Opening WhatsApp with your inquiry!</p>
-                    <p className="mt-0.5 text-emerald-800">
-                      Your inquiry details have been formatted. Click send in WhatsApp or call us directly at {businessConfig.phones.primaryDisplay}.
-                    </p>
+                    <p className="font-bold">Opening WhatsApp with your enquiry.</p>
+                    <p className="mt-0.5">If it did not open, you can call us directly at {businessConfig.phones.primaryDisplay}.</p>
                   </div>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                
-                {/* Name Field */}
-                <div>
-                  <label htmlFor="customer-name" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Your Full Name <span className="text-red-700">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="customer-name"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    enterKeyHint="next"
-                    value={formData.name}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. Anand Kumar"
-                    aria-invalid={!!errors.name}
-                    aria-describedby={errors.name ? 'name-error' : undefined}
-                    className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-slate-900 transition-colors focus-visible:outline-brand-red ${
-                      errors.name && touched.name ? 'border-red-500 bg-red-50/20' : 'border-slate-300'
-                    }`}
-                  />
-                  {errors.name && touched.name && (
-                    <p id="name-error" className="mt-1.5 flex items-center gap-1 text-xs text-red-700 font-medium">
-                      <AlertCircle className="h-3.5 w-3.5" />
-                      <span>{errors.name}</span>
-                    </p>
-                  )}
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Full Name <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      autoComplete="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={!!errors.name}
+                      className={`w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue ${
+                        errors.name && touched.name ? 'border-red-500' : 'border-slate-300'
+                      }`}
+                    />
+                    {errors.name && touched.name && (
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600 font-medium">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        <span>{errors.name}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="mobile" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Mobile Number <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      id="mobile"
+                      name="mobile"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      placeholder="10-digit mobile number"
+                      value={formData.mobile}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={!!errors.mobile}
+                      className={`w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue ${
+                        errors.mobile && touched.mobile ? 'border-red-500' : 'border-slate-300'
+                      }`}
+                    />
+                    {errors.mobile && touched.mobile && (
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600 font-medium">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        <span>{errors.mobile}</span>
+                      </p>
+                    )}
+                  </div>
                 </div>
 
-                {/* Phone Field */}
-                <div>
-                  <label htmlFor="customer-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    10-Digit Mobile / WhatsApp Number <span className="text-red-700">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="customer-phone"
-                    name="phone"
-                    required
-                    inputMode="tel"
-                    autoComplete="tel"
-                    enterKeyHint="next"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    placeholder="e.g. 9838612595"
-                    aria-invalid={!!errors.phone}
-                    aria-describedby={errors.phone ? 'phone-error' : undefined}
-                    className={`w-full rounded-xl border bg-white px-4 py-3.5 text-base text-slate-900 transition-colors focus-visible:outline-brand-red ${
-                      errors.phone && touched.phone ? 'border-red-500 bg-red-50/20' : 'border-slate-300'
-                    }`}
-                  />
-                  {errors.phone && touched.phone && (
-                    <p id="phone-error" className="mt-1.5 flex items-center gap-1 text-xs text-red-700 font-medium">
-                      <AlertCircle className="h-3.5 w-3.5" />
-                      <span>{errors.phone}</span>
-                    </p>
-                  )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="city" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      City <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      value={formData.city}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={!!errors.city}
+                      className={`w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue ${
+                        errors.city && touched.city ? 'border-red-500' : 'border-slate-300'
+                      }`}
+                    />
+                    {errors.city && touched.city && (
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600 font-medium">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        <span>{errors.city}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="pincode" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      PIN Code
+                    </label>
+                    <input
+                      type="text"
+                      id="pincode"
+                      name="pincode"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={formData.pincode}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      aria-invalid={!!errors.pincode}
+                      className={`w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue ${
+                        errors.pincode && touched.pincode ? 'border-red-500' : 'border-slate-300'
+                      }`}
+                    />
+                    {errors.pincode && touched.pincode && (
+                      <p className="mt-1.5 flex items-center gap-1 text-xs text-red-600 font-medium">
+                        <AlertCircle className="h-3.5 w-3.5" />
+                        <span>{errors.pincode}</span>
+                      </p>
+                    )}
+                  </div>
                 </div>
 
-                {/* Service Selection */}
-                <div>
-                  <label htmlFor="service-select" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Product / Service Required <span className="text-red-700">*</span>
-                  </label>
-                  <select
-                    id="service-select"
-                    name="service"
-                    value={formData.service}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 transition-colors focus-visible:outline-brand-red"
-                  >
-                    <option value="Inverter Batteries (Exide / Luminous / Microtek)">
-                      Inverter Batteries (Exide / Luminous / Microtek)
-                    </option>
-                    <option value="Old Battery Exchange Valuation">
-                      Old Battery Exchange &amp; Scrap Buyback
-                    </option>
-                    <option value="Solar Rooftop System (1kW to 10kW+)">
-                      On-Grid / Off-Grid Solar Rooftop System
-                    </option>
-                    <option value="Pure Sine Wave Home Inverter / UPS">
-                      Pure Sine Wave Home Inverter / UPS
-                    </option>
-                    <option value="Agricultural Solar Water Pump System">
-                      Agricultural Solar Water Pumping System
-                    </option>
-                    <option value="Chemical Earthing & Lightning Arrester">
-                      Chemical Earthing &amp; Lightning Protection
-                    </option>
-                    <option value="Electrical Cables & Distribution Switchgear">
-                      Electrical Wiring Cables &amp; Switchgear
-                    </option>
-                  </select>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="propertyType" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Property Type
+                    </label>
+                    <select
+                      id="propertyType"
+                      name="propertyType"
+                      value={formData.propertyType}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                    >
+                      <option>Residential</option>
+                      <option>Commercial</option>
+                      <option>Industrial</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="requirement" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Solar Requirement
+                    </label>
+                    <select
+                      id="requirement"
+                      name="requirement"
+                      value={formData.requirement}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                    >
+                      <option>On-Grid Solar System</option>
+                      <option>Off-Grid Solar System</option>
+                      <option>Hybrid Solar System</option>
+                      <option>Not Sure — Need Guidance</option>
+                    </select>
+                  </div>
                 </div>
 
-                {/* Message Field */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="discom" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Electricity Distribution Company (DISCOM)
+                    </label>
+                    <select
+                      id="discom"
+                      name="discom"
+                      value={formData.discom}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                    >
+                      {businessConfig.discoms.map((d) => (
+                        <option key={d.name}>{d.name}</option>
+                      ))}
+                      <option>Other / Not Sure</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="monthlyBill" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Average Monthly Electricity Bill (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      id="monthlyBill"
+                      name="monthlyBill"
+                      placeholder="e.g. ₹3,000"
+                      value={formData.monthlyBill}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label htmlFor="customer-message" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Your Requirements / Village or Town in Ghazipur
+                  <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                    Additional Message
                   </label>
                   <textarea
-                    id="customer-message"
+                    id="message"
                     name="message"
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell us your current power issue, battery Ah needed, or village location..."
-                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 transition-colors focus-visible:outline-brand-red"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
                   />
                 </div>
 
-                {/* Submit Button */}
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="consent"
+                    name="consent"
+                    checked={formData.consent}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-blue focus-visible:outline-brand-blue"
+                  />
+                  <label htmlFor="consent" className="text-xs text-slate-600 leading-relaxed">
+                    I consent to being contacted by {businessConfig.name} via phone or WhatsApp regarding my enquiry.{' '}
+                    <span className="text-red-600">*</span>
+                  </label>
+                </div>
+                {errors.consent && touched.consent && (
+                  <p className="flex items-center gap-1 text-xs text-red-600 font-medium -mt-3">
+                    <AlertCircle className="h-3.5 w-3.5" />
+                    <span>{errors.consent}</span>
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-red-950/20 hover:bg-red-800 transition-all focus-visible:outline-slate-900"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-blue px-6 py-4 text-base font-bold text-white shadow-lg hover:bg-brand-blue-700 transition-all focus-visible:outline-slate-900"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Submit &amp; Open in WhatsApp</span>
                 </button>
 
                 <p className="text-[11px] text-slate-500 text-center">
-                  🔒 We respect your privacy. Your contact number is used solely to respond to your power inquiry.
+                  Your details are sent directly to us via WhatsApp and are not stored on this website.
                 </p>
-
               </form>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

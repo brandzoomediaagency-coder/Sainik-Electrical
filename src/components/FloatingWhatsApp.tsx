@@ -22,8 +22,8 @@ export default function FloatingWhatsApp() {
         {/* Subtle Tooltip */}
         {showTooltip && (
           <div className="relative mb-3 flex items-center gap-2 rounded-2xl bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-xl border border-slate-200 animate-fadeIn">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Need battery or solar quote in Ghazipur?</span>
+            <span className="flex h-2 w-2 rounded-full bg-brand-whatsapp animate-pulse" />
+            <span>Need a solar consultation?</span>
             <button
               type="button"
               onClick={() => setShowTooltip(false)}
@@ -40,8 +40,8 @@ export default function FloatingWhatsApp() {
           href={getWhatsAppUrl(businessConfig.whatsapp.defaultMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex h-14 w-14 items-center justify-center rounded-full bg-emerald-700 text-white shadow-2xl shadow-emerald-950/50 transition-all duration-300 hover:scale-110 hover:bg-emerald-800 focus-visible:outline-slate-900"
-          aria-label="Chat with Sainik Electrical on WhatsApp"
+          className="group flex h-14 w-14 items-center justify-center rounded-full bg-brand-whatsapp text-white shadow-2xl transition-all duration-300 hover:scale-110 hover:bg-brand-whatsapp-dark focus-visible:outline-slate-900"
+          aria-label="Chat with ARK Solar and Electricals on WhatsApp"
         >
           <MessageCircle className="h-7 w-7 transition-transform group-hover:rotate-12" aria-hidden="true" />
         </a>
@@ -54,7 +54,7 @@ export default function FloatingWhatsApp() {
             href={getPhoneCallUrl()}
             className="flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 py-3 text-xs font-bold text-slate-800 shadow-sm active:bg-slate-100 min-h-[48px]"
           >
-            <Phone className="h-4 w-4 text-red-700" aria-hidden="true" />
+            <Phone className="h-4 w-4 text-brand-blue" aria-hidden="true" />
             <span>Call Now</span>
           </a>
 
@@ -62,7 +62,7 @@ export default function FloatingWhatsApp() {
             href={getWhatsAppUrl(businessConfig.whatsapp.defaultMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3 text-xs font-bold text-white shadow-sm active:bg-emerald-800 min-h-[48px]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-brand-whatsapp py-3 text-xs font-bold text-white shadow-sm active:bg-brand-whatsapp-dark min-h-[48px]"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp</span>

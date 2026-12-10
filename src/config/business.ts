@@ -1,498 +1,552 @@
+// Centralized business configuration for ARK SOLAR AND ELECTRICALS.
+// Every page/component should read from this file instead of hardcoding
+// business facts, so contact details stay consistent site-wide.
+
+export interface Branch {
+  id: string;
+  label: string;
+  kind: 'registered-office' | 'branch';
+  addressLines: string[];
+  full: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  phone?: string;
+  phoneDisplay?: string;
+  mapsSearchUrl: string;
+}
+
+export interface Service {
+  id: string;
+  title: string;
+  badge: string;
+  shortDesc: string;
+  fullDesc: string;
+  features: string[];
+  image: string;
+  whatsappMessage: string;
+  href?: string;
+}
+
+export interface SolarBrand {
+  name: string;
+  note: string;
+}
+
+export interface Discom {
+  name: string;
+  fullName: string;
+  states: string;
+}
+
+export interface GalleryItem {
+  title: string;
+  category: string;
+  image: string;
+  description: string;
+}
+
+export interface Faq {
+  question: string;
+  answer: string;
+  category: string;
+  cescSpecific?: boolean;
+}
+
 export interface BusinessConfig {
   name: string;
+  legalName: string;
+  shortName: string;
   tagline: string;
   category: string;
-  licenseGst?: string;
+  owner: string;
+  establishedYear: number;
+  domain: string;
+
   phones: {
     primary: string;
     primaryDisplay: string;
-    secondary: string;
-    secondaryDisplay: string;
-    officeDisplay: string;
   };
+
   whatsapp: {
     number: string;
     displayNumber: string;
     defaultMessage: string;
-    solarInquiryMessage: string;
-    batteryInquiryMessage: string;
-    inverterInquiryMessage: string;
-    emergencyMessage: string;
+    onGridMessage: string;
+    offGridMessage: string;
+    hybridMessage: string;
+    netMeteringMessage: string;
+    generalEnquiryMessage: string;
   };
+
   email: {
     primary: string;
-    verified: boolean;
   };
-  address: {
-    full: string;
-    street: string;
-    landmark: string;
-    city: string;
-    district: string;
-    state: string;
-    postalCode: string;
-    country: string;
-    branchOffice?: string;
+
+  branches: Branch[];
+
+  socials: {
+    facebook: string;
+    instagram: string;
   };
-  coordinates: {
-    latitude: number;
-    longitude: number;
-  };
-  googleLinks: {
-    profileUrl: string;
-    mapsEmbedUrl: string;
-    directionsUrl: string;
-    reviewsUrl: string;
-  };
-  hours: {
-    weekdays: string;
-    sunday: string;
-    rawWeekdayHours: string;
-    rawSundayHours: string;
-    schemaOpeningHours: string[];
-  };
-  serviceAreas: string[];
-  authorizedBrands: {
-    name: string;
-    category: string;
-    highlight: string;
-  }[];
-  stats: {
-    label: string;
-    value: string;
-    subtext: string;
-  }[];
-  services: {
-    id: string;
-    title: string;
-    badge: string;
-    shortDesc: string;
-    fullDesc: string;
-    features: string[];
-    image: string;
-    whatsappMessage: string;
-  }[];
+
+  solarBrands: SolarBrand[];
+  discoms: Discom[];
+
+  services: Service[];
+
   whyChooseUs: {
     title: string;
     description: string;
     icon: string;
   }[];
+
   processSteps: {
     step: string;
     title: string;
     desc: string;
   }[];
-  gallery: {
-    title: string;
-    category: string;
-    image: string;
-    description: string;
-  }[];
-  reviews: {
-    name: string;
-    location: string;
-    rating: number;
-    date: string;
-    review: string;
-    verified: boolean;
-    serviceTag: string;
-  }[];
-  faqs: {
-    question: string;
-    answer: string;
-    category: string;
-  }[];
+
+  gallery: GalleryItem[];
+
+  faqs: Faq[];
+
+  netMetering: {
+    formulaNote: string;
+    regulationNote: string;
+  };
 }
 
 export const businessConfig: BusinessConfig = {
-  name: "Sainik Electrical & Electronics",
-  tagline: "Best Battery Distributor & Solar Energy Solutions in Ghazipur",
-  category: "Battery Distributor & Solar Power Solutions Provider",
-  licenseGst: "Verified Local Enterprise (Ghazipur, U.P.)",
-  
+  name: 'ARK SOLAR AND ELECTRICALS',
+  legalName: 'ARK Solar and Electricals',
+  shortName: 'ARK Solar',
+  tagline: 'Power Your Future with Smarter Solar Energy',
+  category: 'Solar Energy Solutions, Solar Rooftop Systems & Electrical Services',
+  owner: 'Amit Kumar Singh',
+  establishedYear: 2024,
+  domain: 'https://arksolarandelectricals.com',
+
   phones: {
-    primary: "+917398205555",
-    primaryDisplay: "+91 73982 05555",
-    secondary: "+919838612595",
-    secondaryDisplay: "+91 98386 12595",
-    officeDisplay: "073982 05555 / 98386 12595",
+    primary: '+918090650626',
+    primaryDisplay: '+91 80906 50626',
   },
 
   whatsapp: {
-    number: "917398205555",
-    displayNumber: "+91 73982 05555",
-    defaultMessage: "Hello Sainik Electrical & Electronics! I visited your website and would like to inquire about your battery and solar solutions.",
-    solarInquiryMessage: "Hello Sainik Electrical & Electronics! I am interested in installing a Solar Power System (Rooftop / On-Grid / Off-Grid) in Ghazipur. Please share price estimates and technical details.",
-    batteryInquiryMessage: "Hello Sainik Electrical & Electronics! I need a replacement / new battery for my inverter/vehicle with warranty and old battery exchange price.",
-    inverterInquiryMessage: "Hello Sainik Electrical & Electronics! I want to inquire about Home Inverter & UPS systems with heavy-duty backup.",
-    emergencyMessage: "URGENT: Hello, my inverter battery has broken down and I need urgent battery replacement / service in Ghazipur.",
+    number: '918090650626',
+    displayNumber: '+91 80906 50626',
+    defaultMessage:
+      'Hello ARK SOLAR AND ELECTRICALS, I visited your website and would like to know more about your solar and electrical solutions.',
+    onGridMessage:
+      'Hello ARK SOLAR AND ELECTRICALS, I am interested in an On-Grid Solar System. Please share more details and a suitable proposal.',
+    offGridMessage:
+      'Hello ARK SOLAR AND ELECTRICALS, I am interested in an Off-Grid Solar System. Please share more details and a suitable proposal.',
+    hybridMessage:
+      'Hello ARK SOLAR AND ELECTRICALS, I am interested in a Hybrid Solar System. Please share more details and a suitable proposal.',
+    netMeteringMessage:
+      'Hello ARK SOLAR AND ELECTRICALS, I would like assistance understanding Net Metering / Net Billing and the documentation required for my rooftop solar connection.',
+    generalEnquiryMessage:
+      'Hello ARK SOLAR AND ELECTRICALS, I am interested in your solar solutions. Please contact me with more details.',
   },
 
   email: {
-    primary: "info@sainikelectronics.com",
-    verified: false, // Flagged for client confirmation as requested
+    primary: 'sales@arksolarandelectricals.com',
   },
 
-  address: {
-    full: "Near Yusufpur Kotwali, Station Road, Yusufpur, Mohammadabad, Ghazipur, Uttar Pradesh — 233227",
-    street: "Station Road, Near Yusufpur Kotwali",
-    landmark: "Near Yusufpur Kotwali (Police Station)",
-    city: "Mohammadabad / Yusufpur",
-    district: "Ghazipur",
-    state: "Uttar Pradesh",
-    postalCode: "233227",
-    country: "India",
-    branchOffice: "Vishesharganj / Permeth (Near PNB), Ghazipur",
-  },
-
-  coordinates: {
-    latitude: 25.62278,
-    longitude: 83.7575,
-  },
-
-  googleLinks: {
-    // Official Share link from client
-    profileUrl: "https://share.google/2GfHUoLVQ2DXge48U",
-    // Embed Google Maps with exact Yusufpur Kotwali, Station Road, Mohammadabad location
-    mapsEmbedUrl: "https://maps.google.com/maps?q=Sainik+Electrical+%26+Electronics,+Station+Road,+Yusufpur,+Mohammadabad,+Ghazipur,+Uttar+Pradesh+233227&t=&z=15&ie=UTF8&iwloc=&output=embed",
-    directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=25.62278,83.75750",
-    reviewsUrl: "https://share.google/2GfHUoLVQ2DXge48U",
-  },
-
-  hours: {
-    weekdays: "Monday – Saturday: 9:30 AM – 8:30 PM",
-    sunday: "Sunday: 10:00 AM – 4:00 PM (On-Call Emergency Support)",
-    rawWeekdayHours: "09:30 - 20:30",
-    rawSundayHours: "10:00 - 16:00",
-    schemaOpeningHours: [
-      "Mo-Sa 09:30-20:30",
-      "Su 10:00-16:00"
-    ],
-  },
-
-  serviceAreas: [
-    "Mohammadabad",
-    "Yusufpur",
-    "Ghazipur City",
-    "Kasimabad",
-    "Zamania",
-    "Saidpur",
-    "Mau Border Region",
-    "Buxar Border Region",
+  branches: [
+    {
+      id: 'registered-office',
+      label: 'Registered Office — Kolkata, West Bengal',
+      kind: 'registered-office',
+      addressLines: [
+        'Keya Apartment, Santoshpur Govt Colony',
+        'Block-C, Maheshtala',
+        'Kolkata – 700142, West Bengal, India',
+      ],
+      full: 'Keya Apartment, Santoshpur Govt Colony, Block-C, Maheshtala, Kolkata – 700142, West Bengal, India',
+      city: 'Maheshtala, Kolkata',
+      state: 'West Bengal',
+      postalCode: '700142',
+      mapsSearchUrl:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('Keya Apartment, Santoshpur Govt Colony, Block-C, Maheshtala, Kolkata 700142'),
+    },
+    {
+      id: 'branch-up',
+      label: 'Branch Office — Mau, Uttar Pradesh',
+      kind: 'branch',
+      addressLines: ['Chandrbhanpur, Mau', 'Uttar Pradesh – 275101, India'],
+      full: 'Chandrbhanpur, Mau, Uttar Pradesh – 275101, India',
+      city: 'Mau',
+      state: 'Uttar Pradesh',
+      postalCode: '275101',
+      phone: '+918240010626',
+      phoneDisplay: '+91 82400 10626',
+      mapsSearchUrl:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('Chandrbhanpur, Mau, Uttar Pradesh 275101'),
+    },
+    {
+      id: 'branch-bihar',
+      label: 'Branch Office — Siwan, Bihar',
+      kind: 'branch',
+      addressLines: ['Andar Road, Near Raja Singh College', 'Siwan – 841226, Bihar, India'],
+      full: 'Andar Road, Near Raja Singh College, Siwan – 841226, Bihar, India',
+      city: 'Siwan',
+      state: 'Bihar',
+      postalCode: '841226',
+      phone: '+919883133337',
+      phoneDisplay: '+91 98831 33337',
+      mapsSearchUrl:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('Andar Road, Near Raja Singh College, Siwan 841226 Bihar'),
+    },
   ],
 
-  authorizedBrands: [
-    { name: "Exide", category: "Batteries", highlight: "Authorized Dealer & Genuine Warranty" },
-    { name: "Luminous", category: "Inverters & Batteries", highlight: "Complete Backup Ecosystem" },
-    { name: "Microtek", category: "Heavy Inverters & UPS", highlight: "Pure Sine Wave Systems" },
-    { name: "Loom Solar", category: "Mono PERC Solar Panels", highlight: "High Efficiency Modules" },
-    { name: "Crompton", category: "Electricals & Motors", highlight: "Certified High Performance" },
-    { name: "MtekPower", category: "Tubular Batteries", highlight: "Long Life Cycle Power" },
+  socials: {
+    facebook: 'https://www.facebook.com/profile.php?id=61567551299709',
+    instagram: 'https://www.instagram.com/ark_solar_electric/',
+  },
+
+  solarBrands: [
+    { name: 'Waaree Solar', note: 'Solar modules' },
+    { name: 'Vikram Solar', note: 'Solar modules (brand spelling to be reconfirmed with client)' },
+    { name: 'Tata Power Solar', note: 'Solar modules & systems' },
+    { name: 'Adani Solar', note: 'Solar modules' },
   ],
 
-  stats: [
-    { label: "Google Rating", value: "4.9 / 5.0", subtext: "Based on 60+ verified reviews" },
-    { label: "Power & Solar Installations", value: "2,500+", subtext: "Across Ghazipur & Eastern UP" },
-    { label: "Authorized Brands", value: "100% Genuine", subtext: "With official manufacturer warranty" },
-    { label: "Old Battery Exchange", value: "Best Buyback", subtext: "Instant credit on your scrap battery" },
+  discoms: [
+    { name: 'CESC', fullName: 'Calcutta Electric Supply Corporation', states: 'West Bengal (Kolkata)' },
+    { name: 'WBSEDCL', fullName: 'West Bengal State Electricity Distribution Company Limited', states: 'West Bengal' },
+    { name: 'NBPDCL', fullName: 'North Bihar Power Distribution Company Limited', states: 'Bihar' },
+    { name: 'PUVVNL', fullName: 'Purvanchal Vidyut Vitran Nigam Limited', states: 'Eastern Uttar Pradesh' },
   ],
 
   services: [
     {
-      id: "inverter-batteries",
-      title: "Inverter Batteries & Power Backup",
-      badge: "Core Speciality",
-      shortDesc: "Wholesale & retail authorized distributor of heavy-duty tubular, tall tubular, and flat plate inverter batteries.",
-      fullDesc: "Ensure uninterrupted power supply for your home, clinic, showroom, or farm with high-capacity inverter batteries. As the premier battery distributor in Ghazipur, we stock genuine Exide, Luminous, Microtek, and Mtekpower batteries with official warranty registration and best-in-district old battery exchange value.",
+      id: 'on-grid-solar',
+      title: 'On-Grid Solar Systems',
+      badge: 'Net Metering Ready',
+      shortDesc:
+        'Grid-connected solar systems that reduce your electricity bill and can export surplus power to the grid under net metering.',
+      fullDesc:
+        'An on-grid (grid-tied) solar system is connected directly to the utility grid without battery storage. Power generated during the day first meets your load, and any surplus is exported to the grid, subject to your DISCOM’s net metering, net billing or gross metering rules. It is typically the most cost-effective option for homes and businesses with a reliable grid supply.',
       features: [
-        "100Ah, 150Ah, 200Ah & 220Ah Tall Tubular stock",
-        "Official company warranty card with on-the-spot activation",
-        "High buyback rate for old dead batteries",
-        "Free gravity check, terminal cleaning & load testing"
+        'Grid-synchronized inverter and solar modules',
+        'Net metering / net billing / gross metering documentation support',
+        'Suited to homes, shops, offices and industrial sheds with stable grid supply',
+        'No battery storage required, which keeps upfront cost lower',
       ],
-      image: "/images/gallery/exide-luminous-battery-stock.jpg",
-      whatsappMessage: "Hello Sainik Electricals! I want to inquire about Inverter Battery prices (150Ah/200Ah/220Ah) and old battery exchange."
+      image: '/images/gallery/rooftop-solar-installation-02.jpg',
+      whatsappMessage:
+        'Hello ARK SOLAR AND ELECTRICALS, I am interested in an On-Grid Solar System. Please share more details and a suitable proposal.',
+      href: '/solar-solutions/on-grid',
     },
     {
-      id: "solar-rooftop-solutions",
-      title: "On-Grid & Off-Grid Solar Rooftop Systems",
-      badge: "Subsidized & High ROI",
-      shortDesc: "Turnkey residential, commercial, and agricultural solar power installations with Net Metering support.",
-      fullDesc: "Slash your electricity bills up to 90% with custom-engineered solar solutions. We provide high-efficiency Mono PERC & Polycrystalline panels, galvanized rust-free mounting structures, lightning arresters, and complete government net-metering liaisoning across Ghazipur.",
+      id: 'off-grid-solar',
+      title: 'Off-Grid Solar Systems',
+      badge: 'Independent Power',
+      shortDesc:
+        'Standalone solar systems with battery backup for locations with an unreliable grid or no grid connection at all.',
+      fullDesc:
+        'An off-grid solar system operates independently of the utility grid. Solar panels charge a battery bank through a charge controller/inverter, and your appliances draw power from the batteries. This is suited to remote sites, farms and locations with frequent or prolonged power cuts where grid export is not relevant.',
       features: [
-        "Complete 1kW to 50kW On-Grid & Off-Grid EPC setup",
-        "Tier-1 Mono PERC high-efficiency solar modules (Loom Solar)",
-        "Discom Net Metering paperwork & grid synchronization",
-        "Heavy-duty galvanized iron (GI) elevated rooftop mounting structures"
+        'Solar panels with battery bank and off-grid inverter/charge controller',
+        'Does not depend on grid availability or DISCOM net metering approval',
+        'Suited to remote locations, farms and backup-critical loads',
+        'Battery sizing based on your actual daily load requirement',
       ],
-      image: "/images/gallery/commercial-on-grid-solar-installation.jpg",
-      whatsappMessage: "Hello Sainik Electricals! I want to get a quote for a Solar Rooftop System for my home/shop in Ghazipur."
+      image: '/images/gallery/solar-panel-mounting-structure.jpg',
+      whatsappMessage:
+        'Hello ARK SOLAR AND ELECTRICALS, I am interested in an Off-Grid Solar System. Please share more details and a suitable proposal.',
+      href: '/solar-solutions/off-grid',
     },
     {
-      id: "home-commercial-inverters",
-      title: "Pure Sine Wave Inverters & Heavy UPS",
-      badge: "Energy Efficiency",
-      shortDesc: "Microtek, Luminous, and VFD high-capacity inverters designed to withstand rural voltage fluctuations.",
-      fullDesc: "Protect sensitive electronics, refrigerators, LED lighting, computers, and medical equipment with pure sine wave technology. We carry single-battery home UPS systems up to three-phase commercial heavy-duty inverters with built-in surge and low-voltage protection.",
+      id: 'hybrid-solar',
+      title: 'Hybrid Solar Systems',
+      badge: 'Grid + Battery',
+      shortDesc:
+        'Combines grid connectivity with battery backup, so you can save through net metering and still have power during outages.',
+      fullDesc:
+        'A hybrid solar system connects to the grid while also charging a battery bank, giving you the savings benefit of grid export along with backup power during outages. It is a good fit for homes and businesses that want both bill savings and uninterrupted power.',
       features: [
-        "700VA to 10kVA Pure Sine Wave inverters",
-        "Fast-charging algorithms optimized for low-voltage rural grids",
-        "Silent operation with intelligent overload and short-circuit protection",
-        "Expert load calculation to match your exact home appliance needs"
+        'Hybrid inverter that manages solar, battery and grid supply together',
+        'Backup power during outages while still allowing grid interaction where permitted',
+        'Battery capacity configured around your essential backup load',
+        'Suited to homes, clinics, offices and shops that cannot tolerate outages',
       ],
-      image: "/images/gallery/hybrid-solar-inverter-setup.jpg",
-      whatsappMessage: "Hello Sainik Electricals! Please share recommendations and price list for Pure Sine Wave Inverters."
+      image: '/images/gallery/rooftop-solar-installation-03.jpg',
+      whatsappMessage:
+        'Hello ARK SOLAR AND ELECTRICALS, I am interested in a Hybrid Solar System. Please share more details and a suitable proposal.',
+      href: '/solar-solutions/hybrid',
     },
     {
-      id: "agricultural-solar-pumps",
-      title: "Solar Water Pumping Systems",
-      badge: "For Farmers & Tubewells",
-      shortDesc: "Dependable DC/AC solar irrigation pump controllers and solar drive systems for agriculture.",
-      fullDesc: "Eliminate costly diesel bills and irregular electricity timings for your farmland. Our specialized agricultural solar pumping systems provide dependable water output directly driven by the sun with VFD controllers.",
+      id: 'rooftop-installation',
+      title: 'Solar Rooftop Installation',
+      badge: 'End-to-End',
+      shortDesc:
+        'Complete rooftop solar installation covering mounting structure, wiring, protection equipment and commissioning.',
+      fullDesc:
+        'From site assessment to mounting structure fabrication, module installation, DC/AC wiring, protection devices (ACDB/DCDB, SPDs) and commissioning, ARK Solar and Electricals handles rooftop solar installation for residential, commercial and industrial properties.',
       features: [
-        "3HP, 5HP, and 7.5HP solar tubewell drives",
-        "Automatic morning-to-evening solar tracking and pump start",
-        "Durable, corrosion-resistant outdoor installations",
-        "Local after-sales support and prompt field service in Ghazipur"
+        'Site and rooftop assessment',
+        'Mounting structure and module installation',
+        'ACDB/DCDB, protection devices and inverter commissioning',
+        'Support with net metering paperwork where applicable',
       ],
-      image: "/images/gallery/agricultural-solar-water-pump-system.jpg",
-      whatsappMessage: "Hello Sainik Electricals! I am a farmer/landowner in Ghazipur looking for Solar Agricultural Water Pumping systems."
+      image: '/images/gallery/rooftop-solar-installation-01.jpg',
+      whatsappMessage:
+        'Hello ARK SOLAR AND ELECTRICALS, I am interested in Solar Rooftop Installation. Please share more details and a suitable proposal.',
     },
     {
-      id: "chemical-earthing-protection",
-      title: "Chemical Earthing & Lightning Protection",
-      badge: "Electrical Safety",
-      shortDesc: "Complete electrical safety hardware: chemical earthing electrodes, bentonite compound, pit covers, and lightning arresters.",
-      fullDesc: "Safeguard your valuable equipment, solar array, and residential wiring against sudden lightning surges and electrical ground faults. We supply heavy copper-bonded earth rods, BFC chemical compound, and ESE early streamer lightning arresters.",
+      id: 'solar-electrical-equipment',
+      title: 'Solar & Electrical Equipment Supply',
+      badge: 'Panels, Inverters & More',
+      shortDesc:
+        'Supply of solar panels, solar inverters and supporting electrical equipment from recognized brands.',
+      fullDesc:
+        'ARK Solar and Electricals supplies solar panels, solar inverters and associated electrical equipment, working with established brands in the solar industry to equip your installation.',
       features: [
-        "Maintenance-free chemical earthing with guaranteed low resistance (< 1 Ohm)",
-        "Heavy-duty FRP / Polyplastic inspection earthing pit covers",
-        "High-voltage lightning arrester spikes with dedicated copper earth down-conductors",
-        "Crucial compliance for solar installation approval & home safety"
+        'Solar panels and solar inverters',
+        'Combiner boxes, distribution boxes and protection equipment',
+        'Equipment sourced from recognized solar brands',
+        'Guidance on selecting equipment suited to your system size',
       ],
-      image: "/images/gallery/chemical-earthing-kit-installation.jpg",
-      whatsappMessage: "Hello Sainik Electricals! I need chemical earthing kits, compounds and lightning arresters in Ghazipur."
+      image: '/images/gallery/solar-electrical-distribution-setup.jpg',
+      whatsappMessage:
+        'Hello ARK SOLAR AND ELECTRICALS, I would like to enquire about solar panels, inverters and electrical equipment.',
     },
     {
-      id: "electrical-wiring-supplies",
-      title: "Wires, Cables & Distribution Switchgear",
-      badge: "Wholesale & Retail",
-      shortDesc: "Full range of copper house wiring cables, ACDB/DCDB boxes, MCBs, conduits, and electrical accessories.",
-      fullDesc: "From foundation conduit piping to final switchboard fit-outs, we are Ghazipur's trusted supply depot for electricians, contractors, and building owners. We carry fire-retardant (FRLS) wires, solar DC cables, and industrial-grade distribution switchgear.",
+      id: 'net-metering-assistance',
+      title: 'Net Metering & Documentation Assistance',
+      badge: 'Paperwork Support',
+      shortDesc:
+        'Guidance through the net metering, net billing or gross metering application process with your DISCOM.',
+      fullDesc:
+        'Connecting a rooftop solar system to the grid involves an application process with your DISCOM, including choosing a metering category, submitting documents, and plant commissioning certificates. ARK Solar and Electricals guides customers through this process.',
       features: [
-        "Certified 100% electrolytic grade copper wires (FR/FRLS)",
-        "Pre-wired IP65 solar ACDB and DCDB combiner boxes with SPD protection",
-        "Industrial MCBs, Isolators, Changeover switches & Rotary selectors",
-        "Wholesale rates for local electricians and construction projects"
+        'Explaining net metering, net billing and gross metering options',
+        'Guidance on documents typically required by DISCOMs',
+        'Support understanding application fees and procedures',
+        'Coordination support for plant inspection and commissioning formalities',
       ],
-      image: "/images/gallery/acdb-dcdb-distribution-box.jpg",
-      whatsappMessage: "Hello Sainik Electricals! I need electrical wiring materials, cables, and switchgear wholesale rates."
-    }
+      image: '/images/gallery/rooftop-solar-installation-02.jpg',
+      whatsappMessage:
+        'Hello ARK SOLAR AND ELECTRICALS, I would like assistance understanding Net Metering / Net Billing and the documentation required for my rooftop solar connection.',
+      href: '/net-metering',
+    },
   ],
 
   whyChooseUs: [
     {
-      title: "100% Genuine Authorized Stock",
-      description: "Direct factory partnerships with Exide, Luminous, and Microtek. Every battery and inverter comes with genuine manufacturer warranty and direct serial registration.",
-      icon: "ShieldCheck"
+      title: 'Focused Solar & Electrical Expertise',
+      description:
+        'ARK Solar and Electricals works exclusively on solar energy solutions and supporting electrical services, rather than treating solar as a side offering.',
+      icon: 'Sun',
     },
     {
-      title: "Maximum Old Battery Exchange Value",
-      description: "Get the highest scrap credit in Ghazipur when upgrading your old, damaged, or weak inverter and vehicle batteries. We weigh and value your scrap transparently.",
-      icon: "Repeat"
+      title: 'Multiple Service Locations',
+      description:
+        'With a registered office in Kolkata and branch offices in Mau (Uttar Pradesh) and Siwan (Bihar), the team supports customers across multiple states.',
+      icon: 'MapPin',
     },
     {
-      title: "Turnkey Solar Engineering (EPC)",
-      description: "We don't just sell solar panels; we perform on-site shadow analysis, structural fabrication, precision wiring, Discom Net Metering approvals, and final commissioning.",
-      icon: "Sun"
+      title: 'Recognized Solar Brands',
+      description:
+        'Equipment sourced from established solar brands including Waaree, Vikram Solar, Tata Power Solar and Adani Solar.',
+      icon: 'ShieldCheck',
     },
     {
-      title: "Local Ghazipur Emergency Support",
-      description: "Located right by Yusufpur Kotwali on Station Road, our technicians can reach you promptly for battery emergencies, voltage diagnostics, and water topping.",
-      icon: "Truck"
+      title: 'Net Metering Documentation Support',
+      description:
+        'Guidance through the net metering / net billing / gross metering application process, including the documentation typically required by DISCOMs.',
+      icon: 'FileCheck',
     },
     {
-      title: "Honest Electrical Load Calculation",
-      description: "No overselling or undersizing. We calculate your actual watt-hour consumption (fans, lights, computers, motors) to recommend the exact battery Ah and solar kW required.",
-      icon: "Gauge"
+      title: 'Authentic Installation Experience',
+      description:
+        'Our project photography reflects real rooftop solar installations carried out by our team, not stock photography.',
+      icon: 'Camera',
     },
     {
-      title: "4.9-Star Verified Reputation",
-      description: "Consistent 4.9-star ratings across Google and local trade directories with 60+ genuine customer testimonials praising our responsive after-sales service.",
-      icon: "Star"
-    }
+      title: 'Direct Owner-Led Communication',
+      description:
+        'Speak directly with the ARK Solar and Electricals team over call or WhatsApp for a consultation suited to your requirement.',
+      icon: 'MessageCircle',
+    },
   ],
 
   processSteps: [
-    {
-      step: "01",
-      title: "Reach Out via Call or WhatsApp",
-      desc: "Connect instantly with our technical team. Tell us your current power problem, power outage duration, or solar rooftop requirements."
-    },
-    {
-      step: "02",
-      title: "Free Appliance Load & Site Assessment",
-      desc: "We analyze your connected electrical load, roof orientation, and sunlight hours to provide an accurate, transparent, itemized quotation."
-    },
-    {
-      step: "03",
-      title: "Fast Delivery & Professional Installation",
-      desc: "Our trained technicians deliver your battery, inverter, or solar modules, mount heavy-duty structures, and carry out safe wiring."
-    },
-    {
-      step: "04",
-      title: "Warranty Activation & Continuous Care",
-      desc: "We stamp your manufacturer warranty card, perform safety earthing checks, and provide lifelong local after-sales support in Ghazipur."
-    }
+    { step: '01', title: 'Submit Your Enquiry', desc: 'Reach out by phone, WhatsApp or the website enquiry form with your electricity requirement.' },
+    { step: '02', title: 'Discuss Your Requirement', desc: 'Our team discusses your electricity consumption, property type and budget to understand what you need.' },
+    { step: '03', title: 'Site Assessment (Where Applicable)', desc: 'For rooftop installations, a site/roof assessment may be arranged to confirm feasibility and system sizing.' },
+    { step: '04', title: 'Proposal', desc: 'You receive a proposal suited to your requirement, covering system type, equipment and scope of work.' },
+    { step: '05', title: 'Approvals & Documentation', desc: 'Where grid connectivity is involved, we guide you through the relevant DISCOM documentation and approvals.' },
+    { step: '06', title: 'Installation & Commissioning', desc: 'Our team carries out installation and commissioning of the agreed system.' },
   ],
 
   gallery: [
     {
-      title: "Residential Rooftop Solar Array",
-      category: "Solar Installations",
-      image: "/images/gallery/residential-rooftop-solar-panels.jpg",
-      description: "High-efficiency rooftop solar module installation powering an entire home in Ghazipur."
+      title: 'Rooftop Solar Installation',
+      category: 'Rooftop Solar Installations',
+      image: '/images/gallery/rooftop-solar-installation-01.jpg',
+      description: 'Rooftop solar module array installed on a residential building.',
     },
     {
-      title: "Heavy-Duty Inverter Battery Bank",
-      category: "Battery Storage",
-      image: "/images/gallery/heavy-duty-inverter-battery-bank.jpg",
-      description: "Commercial multi-battery bank setup for unbroken power backup during long load shedding."
+      title: 'Solar Panels with Inverter Setup',
+      category: 'Solar Inverter Installations',
+      image: '/images/gallery/rooftop-solar-installation-02.jpg',
+      description: 'Rooftop solar panels with a wall-mounted solar inverter installed below.',
     },
     {
-      title: "Commercial On-Grid Solar Plant",
-      category: "Solar Installations",
-      image: "/images/gallery/commercial-on-grid-solar-installation.jpg",
-      description: "Commercial establishment equipped with Net Metering to drastically cut daytime electricity bills."
+      title: 'Solar Rooftop Array',
+      category: 'Rooftop Solar Installations',
+      image: '/images/gallery/rooftop-solar-installation-03.jpg',
+      description: 'Solar panels installed on a sloped metal roof.',
     },
     {
-      title: "Agricultural Solar Water Pumping System",
-      category: "Agricultural Solar",
-      image: "/images/gallery/agricultural-solar-water-pump-system.jpg",
-      description: "VFD-driven solar water tubewell pump delivering uninterrupted irrigation for local farms."
+      title: 'Elevated Mounting Structure',
+      category: 'Solar Mounting Structures',
+      image: '/images/gallery/solar-panel-mounting-structure.jpg',
+      description: 'Solar panels on an elevated rooftop mounting structure.',
     },
     {
-      title: "Authorized Exide & Luminous Battery Stock",
-      category: "Products & Stock",
-      image: "/images/gallery/exide-luminous-battery-stock.jpg",
-      description: "Fresh warehouse stock of factory-sealed tall tubular inverter batteries ready for immediate delivery."
+      title: 'Solar & Electrical Distribution Setup',
+      category: 'Electrical Infrastructure',
+      image: '/images/gallery/solar-electrical-distribution-setup.jpg',
+      description: 'Solar DCDB combiner boxes, inverter and electricity meters installed as part of a solar connection.',
     },
-    {
-      title: "Pure Sine Wave & Solar Hybrid Inverters",
-      category: "Power Electronics",
-      image: "/images/gallery/hybrid-solar-inverter-setup.jpg",
-      description: "Advanced solar hybrid inverters configured for intelligent grid and battery balancing."
-    },
-    {
-      title: "Chemical Earthing & Safety Protection Kit",
-      category: "Electrical Safety",
-      image: "/images/gallery/chemical-earthing-kit-installation.jpg",
-      description: "Low-resistance copper-bonded earthing installation safeguarding solar panels and building wiring."
-    },
-    {
-      title: "Pre-Wired Solar ACDB / DCDB Combiner Box",
-      category: "Electrical Distribution",
-      image: "/images/gallery/acdb-dcdb-distribution-box.jpg",
-      description: "IP65 weatherproof protection boxes with surge protection devices (SPDs) and fast MCBs."
-    }
-  ],
-
-  reviews: [
-    {
-      name: "Rameshwar Singh",
-      location: "Mohammadabad, Ghazipur",
-      rating: 5,
-      date: "Verified Google Customer",
-      review: "Best battery distributor in Ghazipur without a doubt. My inverter battery failed during peak summer power cuts. Sainik Electricals tested my old battery honestly, gave me the best exchange discount, and installed a brand new 220Ah tall tubular battery within 2 hours.",
-      verified: true,
-      serviceTag: "Inverter Battery Replacement"
-    },
-    {
-      name: "Dr. Alok Verma",
-      location: "Station Road, Yusufpur",
-      rating: 5,
-      date: "Verified Google Customer",
-      review: "We installed a 5kW On-Grid solar rooftop system for our clinic. The technical team handled everything from the elevated GI structure to government Net Metering paperwork with the electricity board. Our monthly electricity bill dropped from ₹14,000 to under ₹1,800!",
-      verified: true,
-      serviceTag: "5kW Solar Rooftop System"
-    },
-    {
-      name: "Chandan Yadav",
-      location: "Kasimabad, Ghazipur",
-      rating: 5,
-      date: "Verified Local Reviewer",
-      review: "Very cooperative and knowledgeable owner and staff. Most shops in the market only push sales, but Sainik Electricals actually calculated our load before recommending a Microtek sine wave inverter. Genuine products and immediate warranty card activation.",
-      verified: true,
-      serviceTag: "Pure Sine Wave Inverter"
-    },
-    {
-      name: "Vijay Shankar Rai",
-      location: "Ghazipur City",
-      rating: 5,
-      date: "Verified Trade Customer",
-      review: "I have been buying electrical cables, MCBs, chemical earthing rods, and solar components for our building projects from Sainik Electricals. Their rates are true wholesale and the quality of copper wires is 100% genuine.",
-      verified: true,
-      serviceTag: "Electrical & Earthing Supplies"
-    },
-    {
-      name: "Sanjay Kushwaha",
-      location: "Zamania, Ghazipur",
-      rating: 5,
-      date: "Verified Google Customer",
-      review: "Installed a solar tubewell pump system for our farm irrigation. Now we don't have to wait for midnight electricity to water our crops. Very sturdy installation and excellent service support.",
-      verified: true,
-      serviceTag: "Solar Water Pumping System"
-    }
   ],
 
   faqs: [
     {
-      question: "Which inverter battery is best suited for homes in Ghazipur?",
-      answer: "For most residential households in Ghazipur facing frequent power cuts (3-6 hours daily), a 150Ah to 220Ah Tall Tubular battery (from Exide, Luminous, or Mtekpower) is ideal. Tall tubular batteries have thicker lead plates, higher electrolyte volume, handle deep discharges smoothly, and last 4 to 6 years with minimal water topping.",
-      category: "Batteries"
+      question: 'What is Net Metering, Net Billing and Gross Metering?',
+      answer:
+        'Net Metering: consumers are billed for net electricity usage after adjusting the electricity consumed against the electricity their rooftop solar system injects into the grid, billed at the applicable retail tariff. Net Billing: the electricity consumed from the grid is billed at the applicable retail tariff, while electricity exported to the grid is separately compensated at a feed-in tariff, with both reflected on the same bill. Gross Metering: the entire solar generation is exported to the grid and compensated at the feed-in tariff, while electricity consumed from the grid is separately charged at the applicable retail tariff.',
+      category: 'Net Metering & Billing',
     },
     {
-      question: "Do you accept old dead batteries in exchange? What is the exchange value?",
-      answer: "Yes, absolutely! We offer the highest exchange / scrap buyback value in Ghazipur for your old inverter, car, tractor, or bike batteries. The exchange discount is deducted immediately on your bill when purchasing a new battery.",
-      category: "Batteries"
+      question: 'Who is eligible to apply under the PM Surya Ghar: Muft Bijli Yojana?',
+      answer:
+        'Only residential consumers, or Resident Welfare Associations (RWAs) / Group Housing Societies, are eligible to apply through the PM Surya Ghar portal. Other consumer categories are not permitted to apply through this portal.',
+      category: 'PM Surya Ghar Scheme',
     },
     {
-      question: "How much can I save by installing a Solar Rooftop System in Ghazipur?",
-      answer: "A standard 3kW to 5kW On-Grid solar rooftop system can generate approximately 12 to 20 units (kWh) of clean electricity every sunny day. In Ghazipur, this typically cuts residential and commercial electricity bills by 80% to 90%, with the complete system paying for itself in approximately 3 to 4 years.",
-      category: "Solar"
+      question: 'What documents are required to apply for the PM Surya Ghar scheme?',
+      answer:
+        'Only bank-related documents are mandatory, such as a cancelled cheque or a copy of the bank passbook. The name on the bank account must match the name on the DISCOM electricity bill; if there is a mismatch, the bank or DISCOM record must be updated. Uploading the electricity bill itself is optional.',
+      category: 'PM Surya Ghar Scheme',
     },
     {
-      question: "Do you assist with government subsidies and Net Metering approvals?",
-      answer: "Yes. Our team handles the entire process: initial rooftop shadow analysis, technical documentation, Discom application, bidirectional Net Meter inspection, and grid synchronization so you can sell surplus power back to the grid.",
-      category: "Solar"
+      question: 'Can a consumer apply for solar capacity beyond their sanctioned load?',
+      answer:
+        'Yes. Where the agreement load is less than the proposed solar plant capacity, the consumer must separately apply for load augmentation to at least match the solar plant capacity, following the usual DISCOM procedure and associated charges. For CESC specifically: for solar capacity up to 10 kW, the sanctioned load is automatically enhanced by CESC at no cost, with no separate application needed; beyond 10 kW, an application for enhancement of contract demand must be submitted on the CESC website along with applicable charges.',
+      category: 'PM Surya Ghar Scheme',
+      cescSpecific: true,
     },
     {
-      question: "What is the difference between an On-Grid and an Off-Grid solar system?",
-      answer: "An On-Grid system is connected directly to the electricity grid without batteries; it saves maximum money via net metering but shuts off during power cuts for safety. An Off-Grid system includes a heavy battery bank to store solar power for night-time or load shedding. We also install Hybrid systems that offer the benefits of both.",
-      category: "Solar"
+      question: 'Can a consumer change their selected vendor after choosing one?',
+      answer: 'Yes, the selected vendor can be changed before uploading the Vendor-Consumer Work Agreement on the national portal.',
+      category: 'PM Surya Ghar Scheme',
     },
     {
-      question: "Where is your store located and what are your opening hours?",
-      answer: "Our main showroom and distribution depot is located Near Yusufpur Kotwali, Station Road, Yusufpur, Mohammadabad, Ghazipur (UP 233227). We are open Monday to Saturday from 9:30 AM to 8:30 PM, and open on Sundays from 10:00 AM to 4:00 PM with on-call emergency battery dispatch.",
-      category: "General"
+      question: 'What is the ‘Give-Up Subsidy’ option?',
+      answer: 'This is a voluntary option allowing financially well-off consumers to opt out of receiving the subsidy under the PM Surya Ghar scheme.',
+      category: 'PM Surya Ghar Scheme',
     },
     {
-      question: "Do you deliver and install batteries and inverters at home?",
-      answer: "Yes, we provide rapid doorstep delivery, safe installation, old battery pickup, and electrical terminal testing across Mohammadabad, Yusufpur, Ghazipur City, Kasimabad, Zamania, and surrounding areas.",
-      category: "General"
-    }
-  ]
+      question: 'Can the ‘Give-Up Subsidy’ decision be revoked?',
+      answer: 'Yes, this decision can be revoked at any time before the subsidy is disbursed.',
+      category: 'PM Surya Ghar Scheme',
+    },
+    {
+      question: 'Can the proposed solar plant capacity be modified after submitting the application?',
+      answer:
+        'Yes, the proposed capacity can be modified before submitting installation details — on the National Portal for PM Surya Ghar applications, and on the CESC website for applications received there.',
+      category: 'PM Surya Ghar Scheme',
+    },
+    {
+      question: 'What is the eligibility for Net Metering? (CESC)',
+      answer: 'Per CESC’s published rules, consumers with a solar capacity between 1 kW and 500 kW, or up to their contract demand/agreement load, whichever is lower, are eligible for Net Metering.',
+      category: 'Metering Eligibility (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'What is the eligibility for Net Billing? (CESC)',
+      answer: 'Per CESC’s published rules, Net Billing is available to consumers with a solar capacity of 1 kW or more, up to their contract demand/agreement load.',
+      category: 'Metering Eligibility (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'What is the eligibility for Gross Metering? (CESC)',
+      answer: 'Per CESC’s published rules, Gross Metering applies to consumers with a solar capacity of 1 kW or more, up to the contract demand/agreement load.',
+      category: 'Metering Eligibility (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'What is the application fee for rooftop solar installation? (CESC)',
+      answer:
+        'Per CESC’s published fee schedule, a non-refundable application fee applies: ₹1,000 + GST for LV & MV connections, and ₹5,000 + GST for HV & EHV connections.',
+      category: 'Metering Eligibility (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'How many meters are required for different metering arrangements? (CESC)',
+      answer:
+        'Net Metering requires 1 tariff meter and 1 generation meter per inverter. Net Billing requires 1 tariff meter and 1 generation meter per inverter. Gross Metering requires 1 tariff meter, 1 generation meter and 1 check meter per inverter.',
+      category: 'Metering Eligibility (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'What is the application procedure? (CESC)',
+      answer:
+        'The detailed procedure is published under the ‘Roof-top Solar Sources’ menu on the CESC website: cesc.co.in/roofTopSolarAnnexures',
+      category: 'Application Process (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'Which documents must be uploaded on the CESC website?',
+      answer:
+        'At application (Step 1): Agreement with the vendor and plant Single Line Diagram (SLD) showing all appurtenances including stage-wise electrical protection, and the prosumer’s PAN card. At Step 3: Work Completion Report & Certificate from the Original Equipment Manufacturer, a self-certificate / CEI approval of the installation, and proof/certificate of project funding. At Step 5: a Certificate of Fitness after plant installation, issued by a Licensed Electrical Contractor listed on the CESC portal.',
+      category: 'Application Process (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'What if the electricity meter is not in the applicant’s name?',
+      answer:
+        'Only registered consumers can apply. If the connection is not in your name, a name change request must first be initiated through the Online Name Change section in the CESC Customer Zone or mobile app (or at the nearest Regional Office), including payment of a security deposit before the change takes effect.',
+      category: 'Application Process (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'Can a consumer with a disconnected supply line apply for solar grid connectivity?',
+      answer: 'No. Per CESC’s rules, only live (connected) consumers are eligible for grid connectivity of a rooftop solar PV system.',
+      category: 'Application Process (CESC)',
+      cescSpecific: true,
+    },
+    {
+      question: 'What is Billing Category Switchover?',
+      answer:
+        'Once a prosumer is assigned a billing category — Net Metering, Net Billing or Gross Metering — they may apply to switch to another category once in a financial year, subject to recovery of applicable charges. For CESC, this is done through the ‘Apply for Billing Category Switchover’ option under ‘Roof-top Solar Sources’ on cesc.co.in.',
+      category: 'Application Process (CESC)',
+      cescSpecific: true,
+    },
+  ],
+
+  netMetering: {
+    formulaNote:
+      'Formula and illustration as supplied for the West Bengal Electricity Regulatory Commission (Grid Interactive Rooftop Solar Photovoltaic System for Prosumers) Regulations, 2025.',
+    regulationNote:
+      'This is an educational illustration based on the supplied regulatory formula. Actual billing depends on your DISCOM’s applicable rules, tariff structure and your electricity bill. Please confirm current rules with your DISCOM before relying on this for a financial decision.',
+  },
 };
 
-// Helper for generating clean WhatsApp click-to-chat links
 export function getWhatsAppUrl(customMessage?: string): string {
   const phone = businessConfig.whatsapp.number;
   const message = encodeURIComponent(customMessage || businessConfig.whatsapp.defaultMessage);
   return `https://wa.me/${phone}?text=${message}`;
 }
 
-// Helper for direct phone call links
-export function getPhoneCallUrl(): string {
-  return `tel:${businessConfig.phones.primary}`;
+export function getPhoneCallUrl(phone?: string): string {
+  return `tel:${phone || businessConfig.phones.primary}`;
 }
-

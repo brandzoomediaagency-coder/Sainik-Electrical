@@ -1,68 +1,83 @@
 import type { Metadata, Viewport } from 'next';
+import { Manrope, DM_Sans } from 'next/font/google';
 import './globals.css';
 import { businessConfig } from '@/config/business';
 
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
 export const viewport: Viewport = {
-  themeColor: '#0F172A',
+  themeColor: '#18498C',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
 };
 
+const siteUrl = businessConfig.domain;
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sainikelectronics.com'),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: 'Sainik Electrical & Electronics | Best Battery Distributor in Ghazipur',
-    template: '%s | Sainik Electrical & Electronics Ghazipur',
+    default: 'ARK Solar and Electricals | Solar Rooftop & Electrical Solutions',
+    template: '%s | ARK Solar and Electricals',
   },
   description:
-    'Sainik Electrical & Electronics is the #1 authorized battery distributor & solar solutions provider in Ghazipur. Genuine Exide, Luminous, Microtek batteries, pure sine wave inverters, on-grid/off-grid rooftop solar plants & electrical supplies. Best old battery exchange price in Mohammadabad & Yusufpur.',
+    'ARK Solar and Electricals provides solar rooftop installation, on-grid/off-grid/hybrid solar systems and electrical solutions, with offices in Kolkata (West Bengal), Mau (Uttar Pradesh) and Siwan (Bihar).',
   keywords: [
-    'Best battery distributor in Ghazipur',
-    'Sainik Electricals and Electronics',
-    'Inverter battery dealer Ghazipur',
-    'Solar panel installation Yusufpur',
-    'Solar rooftop Ghazipur',
-    'Exide battery Mohammadabad',
-    'Luminous inverter battery Ghazipur',
-    'Microtek pure sine wave inverter',
-    'Old battery exchange Ghazipur',
-    'Chemical earthing supplier Ghazipur',
+    'ARK Solar and Electricals',
+    'solar panel installation Kolkata',
+    'rooftop solar installation Maheshtala',
+    'solar company Mau Uttar Pradesh',
+    'solar company Siwan Bihar',
+    'on-grid solar system',
+    'off-grid solar system',
+    'hybrid solar system',
+    'solar net metering',
+    'solar installation consultation',
   ],
-  authors: [{ name: 'Sainik Electrical & Electronics' }],
-  creator: 'Sainik Electrical & Electronics',
-  publisher: 'Sainik Electrical & Electronics',
+  authors: [{ name: 'ARK Solar and Electricals' }],
+  creator: 'ARK Solar and Electricals',
+  publisher: 'ARK Solar and Electricals',
   formatDetection: {
     telephone: true,
     address: true,
     email: true,
   },
   alternates: {
-    canonical: 'https://sainikelectronics.com',
+    canonical: siteUrl,
   },
   openGraph: {
-    title: 'Sainik Electrical & Electronics | Best Battery Distributor in Ghazipur',
+    title: 'ARK Solar and Electricals | Solar Rooftop & Electrical Solutions',
     description:
-      'Authorized distributor of Inverter Batteries (Exide, Luminous, Microtek), Solar Rooftop Power Systems & Electrical Supplies in Ghazipur. Fast delivery, genuine manufacturer warranty & best scrap battery exchange rates.',
-    url: 'https://sainikelectronics.com',
-    siteName: 'Sainik Electrical & Electronics',
+      'Solar rooftop installation, on-grid/off-grid/hybrid solar systems, and electrical solutions from ARK Solar and Electricals. Offices in Kolkata, Mau and Siwan.',
+    url: siteUrl,
+    siteName: 'ARK Solar and Electricals',
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: '/images/gallery/commercial-on-grid-solar-installation.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Sainik Electrical & Electronics - Battery Distributor & Solar Systems Ghazipur',
+        url: '/images/brand/logo.png',
+        width: 512,
+        height: 512,
+        alt: 'ARK Solar and Electricals logo',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sainik Electrical & Electronics | Ghazipur Battery Distributor',
+    title: 'ARK Solar and Electricals',
     description:
-      'Premier battery & solar power solutions in Ghazipur. Inverter batteries, solar panels, and electrical hardware with fast local installation.',
-    images: ['/images/gallery/commercial-on-grid-solar-installation.jpg'],
+      'Solar rooftop installation, on-grid/off-grid/hybrid solar systems, and electrical solutions, with offices in Kolkata, Mau and Siwan.',
+    images: ['/images/brand/logo.png'],
   },
   icons: {
     icon: '/images/brand/logo.png',
@@ -86,78 +101,70 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const registeredOffice = businessConfig.branches.find((b) => b.kind === 'registered-office')!;
+  const branchOffices = businessConfig.branches.filter((b) => b.kind === 'branch');
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'HomeGoodsStore', 'Electrician'],
+    '@type': 'Organization',
     name: businessConfig.name,
-    image: 'https://sainikelectronics.com/images/brand/logo.png',
-    url: 'https://sainikelectronics.com',
+    legalName: businessConfig.legalName,
+    url: siteUrl,
+    logo: `${siteUrl}/images/brand/logo.png`,
+    image: `${siteUrl}/images/brand/logo.png`,
+    foundingDate: String(businessConfig.establishedYear),
+    founder: {
+      '@type': 'Person',
+      name: businessConfig.owner,
+    },
+    email: businessConfig.email.primary,
     telephone: businessConfig.phones.primary,
-    priceRange: '₹₹',
+    sameAs: [businessConfig.socials.facebook, businessConfig.socials.instagram],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: businessConfig.address.street,
-      addressLocality: businessConfig.address.city,
-      addressRegion: 'UP',
-      postalCode: businessConfig.address.postalCode,
+      streetAddress: registeredOffice.addressLines[0],
+      addressLocality: registeredOffice.city,
+      addressRegion: registeredOffice.state,
+      postalCode: registeredOffice.postalCode,
       addressCountry: 'IN',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: businessConfig.coordinates.latitude,
-      longitude: businessConfig.coordinates.longitude,
-    },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: [
-          'Monday',
-          'Tuesday',
-          'Wednesday',
-          'Thursday',
-          'Friday',
-          'Saturday',
-        ],
-        opens: '09:30',
-        closes: '20:30',
+    department: branchOffices.map((branch) => ({
+      '@type': 'LocalBusiness',
+      name: `${businessConfig.name} — ${branch.city}`,
+      telephone: branch.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: branch.addressLines[0],
+        addressLocality: branch.city,
+        addressRegion: branch.state,
+        postalCode: branch.postalCode,
+        addressCountry: 'IN',
       },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: 'Sunday',
-        opens: '10:00',
-        closes: '16:00',
-      },
-    ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '65',
-      bestRating: '5',
-      worstRating: '1',
-    },
-    hasMap: businessConfig.googleLinks.profileUrl,
-    areaServed: businessConfig.serviceAreas.map((area) => ({
-      '@type': 'AdministrativeArea',
-      name: area,
     })),
-    sameAs: [
-      businessConfig.googleLinks.profileUrl,
-      'https://www.justdial.com/Ghazipur/Sainik-Electrical-Electronics',
-    ],
+  };
+
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: businessConfig.name,
+    url: siteUrl,
   };
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${dmSans.variable} ${manrope.variable}`}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
       </head>
-      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-brand-red selection:text-white">
+      <body className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-brand-blue selection:text-white">
         {children}
       </body>
     </html>
   );
 }
-

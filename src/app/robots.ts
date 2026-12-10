@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { businessConfig } from '@/config/business';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,7 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://sainikelectronics.com/sitemap.xml',
+    sitemap: `${businessConfig.domain}/sitemap.xml`,
   };
 }
-
