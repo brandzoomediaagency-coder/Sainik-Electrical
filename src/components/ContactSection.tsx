@@ -23,6 +23,8 @@ interface FormData {
   capacityKw: string;
   discom: string;
   monthlyBill: string;
+  scStCategory: string;
+  preferredContact: string;
   message: string;
   consent: boolean;
 }
@@ -46,6 +48,8 @@ const initialForm: FormData = {
   capacityKw: '',
   discom: businessConfig.discoms[0].name,
   monthlyBill: '',
+  scStCategory: 'Prefer not to disclose',
+  preferredContact: 'WhatsApp',
   message: '',
   consent: false,
 };
@@ -103,6 +107,8 @@ export default function ContactSection() {
       `Estimated Solar Capacity Needed: ${formData.capacityKw.trim() ? `${formData.capacityKw.trim()} kW` : 'Not sure yet'}\n` +
       `DISCOM: ${formData.discom}\n` +
       `Monthly Electricity Bill: ${formData.monthlyBill.trim() || 'Not provided'}\n` +
+      (formData.serviceArea.startsWith('Kolkata') ? `SC/ST Eligibility (for WB subsidy only): ${formData.scStCategory}\n` : '') +
+      `Preferred Contact Method: ${formData.preferredContact}\n` +
       `Message: ${formData.message.trim() || 'Please contact me with more details.'}\n\n` +
       `Please contact me with more details.`;
 
@@ -425,6 +431,48 @@ export default function ContactSection() {
                     onChange={handleChange}
                     className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
                   />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  {formData.serviceArea.startsWith('Kolkata') && (
+                    <div>
+                      <label htmlFor="scStCategory" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                        SC/ST Category (Optional)
+                      </label>
+                      <select
+                        id="scStCategory"
+                        name="scStCategory"
+                        value={formData.scStCategory}
+                        onChange={handleChange}
+                        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                      >
+                        <option>Prefer not to disclose</option>
+                        <option>SC</option>
+                        <option>ST</option>
+                        <option>Other / General Category</option>
+                      </select>
+                      <p className="mt-1.5 text-[11px] text-slate-500">
+                        Used only to check eligibility for West Bengal&rsquo;s additional SC/ST solar assistance. We do
+                        not collect caste certificates or identity documents through this form.
+                      </p>
+                    </div>
+                  )}
+
+                  <div>
+                    <label htmlFor="preferredContact" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                      Preferred Contact Method
+                    </label>
+                    <select
+                      id="preferredContact"
+                      name="preferredContact"
+                      value={formData.preferredContact}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 focus-visible:outline-brand-blue"
+                    >
+                      <option>WhatsApp</option>
+                      <option>Phone Call</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>

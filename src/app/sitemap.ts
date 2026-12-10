@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/solar-solutions/off-grid', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/solar-solutions/hybrid', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/net-metering', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/government-solar-subsidy', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/projects', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/faqs', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/contact', priority: 0.9, changeFrequency: 'monthly' },

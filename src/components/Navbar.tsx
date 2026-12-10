@@ -20,6 +20,7 @@ const navLinks = [
     ],
   },
   { label: 'Net Metering & Billing', href: '/net-metering' },
+  { label: 'Subsidy', href: '/government-solar-subsidy' },
   { label: 'Our Projects', href: '/projects' },
   { label: 'FAQs', href: '/faqs' },
   { label: 'Contact Us', href: '/contact' },

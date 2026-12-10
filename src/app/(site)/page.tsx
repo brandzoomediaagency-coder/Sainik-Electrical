@@ -2,6 +2,7 @@ import Hero from '@/components/Hero';
 import TrustStrip from '@/components/TrustStrip';
 import About from '@/components/About';
 import Services from '@/components/Services';
+import HomepageSubsidySection from '@/components/HomepageSubsidySection';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import BrandsAndDiscoms from '@/components/BrandsAndDiscoms';
 import Gallery from '@/components/Gallery';
@@ -18,6 +19,7 @@ export default function Home() {
       <TrustStrip />
       <About />
       <Services />
+      <HomepageSubsidySection />
       <WhyChooseUs />
       <BrandsAndDiscoms />
       <Gallery />

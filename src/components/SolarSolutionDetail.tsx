@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { Check, MessageCircle, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { Check, MessageCircle, Phone, Landmark, ArrowRight } from 'lucide-react';
 import { Service, getPhoneCallUrl } from '@/config/business';
 import EnquireButton from './EnquireButton';
 
@@ -44,6 +45,15 @@ export default function SolarSolutionDetail({ service }: { service: Service }) {
                 <span>Call to Discuss</span>
               </a>
             </div>
+
+            <Link
+              href="/government-solar-subsidy"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-blue hover:underline"
+            >
+              <Landmark className="h-4 w-4" aria-hidden="true" />
+              <span>For residential installs, check your government solar subsidy eligibility</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="lg:col-span-6">

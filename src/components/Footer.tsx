@@ -58,6 +58,7 @@ export default function Footer() {
               <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
               <li><Link href="/solar-solutions" className="hover:text-white transition-colors">Solar Solutions</Link></li>
               <li><Link href="/net-metering" className="hover:text-white transition-colors">Net Metering &amp; Billing</Link></li>
+              <li><Link href="/government-solar-subsidy" className="hover:text-white transition-colors">Government Solar Subsidy</Link></li>
               <li><Link href="/projects" className="hover:text-white transition-colors">Our Projects</Link></li>
               <li><Link href="/faqs" className="hover:text-white transition-colors">FAQs</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
