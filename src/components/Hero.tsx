@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Sun, MessageCircle, Phone, ShieldCheck, Zap, ArrowRight, MapPin, Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { businessConfig, getWhatsAppUrl, getPhoneCallUrl } from '@/config/business';
+import EnquireButton from './EnquireButton';
 
 export default function Hero() {
   const bgVideoRef = useRef<HTMLVideoElement>(null);
@@ -103,16 +104,14 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-4 sm:items-center">
-              <a
-                href={getWhatsAppUrl(businessConfig.whatsapp.generalEnquiryMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <EnquireButton
+                contextLabel="Free Solar Consultation"
                 className="inline-flex items-center justify-center gap-3 rounded-xl bg-brand-green px-7 py-4 text-base font-bold text-white shadow-lg shadow-emerald-950/40 transition-all hover:bg-brand-green-800 hover:scale-[1.02] focus-visible:outline-white"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 <span>GET A FREE SOLAR CONSULTATION</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </EnquireButton>
 
               <a
                 href={getWhatsAppUrl()}

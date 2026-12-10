@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Check, MessageCircle, Phone } from 'lucide-react';
-import { Service, getWhatsAppUrl, getPhoneCallUrl } from '@/config/business';
+import { Service, getPhoneCallUrl } from '@/config/business';
+import EnquireButton from './EnquireButton';
 
 export default function SolarSolutionDetail({ service }: { service: Service }) {
   return (
@@ -28,15 +29,13 @@ export default function SolarSolutionDetail({ service }: { service: Service }) {
             </ul>
 
             <div className="flex flex-wrap gap-4">
-              <a
-                href={getWhatsAppUrl(service.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <EnquireButton
+                contextLabel={service.title}
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-whatsapp px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-brand-whatsapp-dark transition-all"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Enquire on WhatsApp</span>
-              </a>
+              </EnquireButton>
               <a
                 href={getPhoneCallUrl()}
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition-all"
