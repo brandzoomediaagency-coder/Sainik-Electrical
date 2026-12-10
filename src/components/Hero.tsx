@@ -19,15 +19,18 @@ export default function Hero() {
       const playPromise = el.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
+          // Autoplay was blocked; resume on the next genuine scroll/touch
+          // gesture only. Deliberately not listening for 'click' here —
+          // that would resume playback on literally any button press
+          // elsewhere on the page (e.g. opening the enquiry modal),
+          // causing a surprising, unrelated visual change at that moment.
           const onUserInteract = () => {
             el.play().catch(() => {});
             window.removeEventListener('touchstart', onUserInteract);
             window.removeEventListener('scroll', onUserInteract);
-            window.removeEventListener('click', onUserInteract);
           };
           window.addEventListener('touchstart', onUserInteract, { passive: true, once: true });
           window.addEventListener('scroll', onUserInteract, { passive: true, once: true });
-          window.addEventListener('click', onUserInteract, { once: true });
         });
       }
     };
@@ -67,7 +70,7 @@ export default function Hero() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           poster="/videos/12842821-poster.jpg"
           className="absolute inset-0 h-full w-full object-cover opacity-60 lg:opacity-65 filter contrast-110 brightness-95"
         >
@@ -168,7 +171,7 @@ export default function Hero() {
                     loop
                     muted={isMuted}
                     playsInline
-                    preload="auto"
+                    preload="metadata"
                     poster="/videos/header-video-poster.jpg"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   >

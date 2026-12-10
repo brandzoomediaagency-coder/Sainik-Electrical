@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Camera, X, ZoomIn } from 'lucide-react';
 import { businessConfig } from '@/config/business';
@@ -8,6 +8,15 @@ import { businessConfig } from '@/config/business';
 export default function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeImage, setActiveImage] = useState<(typeof businessConfig.gallery)[0] | null>(null);
+
+  useEffect(() => {
+    if (!activeImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeImage]);
 
   const categories = ['All', ...Array.from(new Set(businessConfig.gallery.map((item) => item.category)))];
 

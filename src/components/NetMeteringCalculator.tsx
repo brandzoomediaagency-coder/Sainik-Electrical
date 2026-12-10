@@ -30,16 +30,16 @@ export default function NetMeteringCalculator() {
     const { eimp, eexp, ebf, tariff } = parsed;
     if (eimp < eexp + ebf) {
       return {
-        nmet: 0,
+        chargeableEnergy: 0,
         carryForward: eexp + ebf - eimp,
         billAmount: 0,
       };
     }
-    const nmet = (eimp - eexp - ebf) * tariff;
+    const chargeableEnergy = eimp - eexp - ebf;
     return {
-      nmet,
+      chargeableEnergy,
       carryForward: 0,
-      billAmount: nmet,
+      billAmount: chargeableEnergy * tariff,
     };
   }, [parsed, hasError]);
 
@@ -126,8 +126,7 @@ export default function NetMeteringCalculator() {
             <div className="rounded-2xl bg-slate-800/90 p-5 border border-slate-700">
               <span className="text-xs text-slate-400 font-medium block">Net Energy Chargeable</span>
               <p className="text-2xl font-extrabold text-white mt-1">
-                {result.nmet > 0 ? ((parsed.eimp - parsed.eexp - parsed.ebf)).toFixed(2) : '0.00'}{' '}
-                <span className="text-sm font-normal text-slate-300">kWh</span>
+                {result.chargeableEnergy.toFixed(2)} <span className="text-sm font-normal text-slate-300">kWh</span>
               </p>
             </div>
             <div className="rounded-2xl bg-slate-800/90 p-5 border border-slate-700">
