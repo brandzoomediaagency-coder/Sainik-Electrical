@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { X, Send, AlertCircle } from 'lucide-react';
 import { businessConfig } from '@/config/business';
 
 const CAPACITY_OPTIONS = ['1 kW', '2 kW', '3 kW', '5 kW', '7 kW', '10 kW', 'Above 10 kW', 'Not Sure'];
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 interface EnquireButtonProps {
   contextLabel: string;
@@ -20,11 +22,49 @@ export default function EnquireButton({ contextLabel, className, children }: Enq
   const [mobile, setMobile] = useState('');
   const [capacity, setCapacity] = useState('');
   const [error, setError] = useState('');
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const close = () => {
     setOpen(false);
     setError('');
+    triggerRef.current?.focus();
   };
+
+  // Focus management: move focus into the dialog on open, trap it there
+  // while open, and close on Escape.
+  useEffect(() => {
+    if (!open) return;
+
+    const dialog = dialogRef.current;
+    const firstField = dialog?.querySelector<HTMLElement>('#qe-name');
+    firstField?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        close();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialog) return;
+
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,7 +100,7 @@ export default function EnquireButton({ contextLabel, className, children }: Enq
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={className}>
+      <button ref={triggerRef} type="button" onClick={() => setOpen(true)} className={className}>
         {children}
       </button>
 
@@ -73,6 +113,7 @@ export default function EnquireButton({ contextLabel, className, children }: Enq
           onClick={close}
         >
           <div
+            ref={dialogRef}
             className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >

@@ -9,8 +9,9 @@ import { VENDOR_CREDENTIALS, hasAnyVerifiedVendorCredential } from '@/config/ven
  * will be false until that changes, and this component only ever shows the
  * honest "assistance" framing below — never a vendor-status claim.
  */
-export default function GovernmentSchemeTrust() {
+export default function GovernmentSchemeTrust({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h3' }) {
   const verified = hasAnyVerifiedVendorCredential();
+  const Heading = headingLevel;
 
   return (
     <div className="rounded-2xl bg-brand-blue-50 border border-brand-blue-100 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5">
@@ -18,9 +19,9 @@ export default function GovernmentSchemeTrust() {
         <ShieldCheck className="h-6 w-6" aria-hidden="true" />
       </div>
       <div>
-        <h3 className="text-base font-bold text-slate-900 mb-1">
+        <Heading className="text-base font-bold text-slate-900 mb-1">
           {verified ? 'Registered Solar Vendor' : 'Government Scheme Assistance'}
-        </h3>
+        </Heading>
         <p className="text-sm text-slate-700 leading-relaxed">
           Helping eligible homeowners explore rooftop solar solutions under applicable government solar programmes,
           and understand the documentation involved in applying through the official PM Surya Ghar portal and the

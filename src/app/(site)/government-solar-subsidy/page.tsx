@@ -97,7 +97,7 @@ export default function GovernmentSolarSubsidyPage() {
 
       <section className="py-16 sm:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-          <GovernmentSchemeTrust />
+          <GovernmentSchemeTrust headingLevel="h2" />
 
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2 text-center">

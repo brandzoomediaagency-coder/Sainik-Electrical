@@ -17,7 +17,7 @@ export default function NetMeteringExplainer() {
     <div className="space-y-16">
       {/* Formula */}
       <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm">
-        <h3 className="text-xl font-bold text-slate-900 mb-2">Net Metering Billing Formula</h3>
+        <h2 className="text-xl font-bold text-slate-900 mb-2">Net Metering Billing Formula</h2>
         <p className="text-sm text-slate-600 mb-6 max-w-3xl">{businessConfig.netMetering.formulaNote}</p>
 
         <div className="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 font-mono text-center text-lg sm:text-2xl overflow-x-auto">
@@ -42,7 +42,7 @@ export default function NetMeteringExplainer() {
 
       {/* Diagram */}
       <div className="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-10">
-        <h3 className="text-xl font-bold text-slate-900 mb-6 text-center">How Rooftop Solar Interacts With the Grid</h3>
+        <h2 className="text-xl font-bold text-slate-900 mb-6 text-center">How Rooftop Solar Interacts With the Grid</h2>
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <DiagramBox icon={Sun} label="Solar PV Panel System" />
           <ArrowRight className="h-5 w-5 text-slate-400 shrink-0" aria-hidden="true" />
@@ -62,7 +62,7 @@ export default function NetMeteringExplainer() {
 
       {/* Comparison cards */}
       <div>
-        <h3 className="text-xl font-bold text-slate-900 mb-6 text-center">Net Metering vs Net Billing vs Gross Metering</h3>
+        <h2 className="text-xl font-bold text-slate-900 mb-6 text-center">Net Metering vs Net Billing vs Gross Metering</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-blue bg-brand-blue-50 px-2.5 py-1 rounded-full mb-3">

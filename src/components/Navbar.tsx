@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Phone, MessageCircle, Menu, X, ChevronDown } from 'lucide-react';
@@ -30,6 +30,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -37,9 +38,29 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close the mobile menu on Escape or on a click/tap outside the nav.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setIsOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [isOpen]);
+
   return (
     <header className="sticky top-0 z-50 w-full transition-all duration-300">
       <nav
+        ref={navRef}
         aria-label="Main navigation"
         className={`w-full transition-all duration-300 ${
           isScrolled ? 'bg-white/95 shadow-md backdrop-blur-md py-2.5' : 'bg-white shadow-sm py-3.5'
@@ -78,7 +99,7 @@ export default function Navbar() {
                     {link.label}
                     <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  <div className="invisible absolute left-0 top-full z-20 w-56 rounded-xl border border-slate-100 bg-white p-2 opacity-0 shadow-premium transition-all duration-150 group-hover:visible group-hover:opacity-100">
+                  <div className="invisible absolute left-0 top-full z-20 w-56 rounded-xl border border-slate-100 bg-white p-2 opacity-0 shadow-premium transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                     {link.children.map((child) => (
                       <Link
                         key={child.href}
